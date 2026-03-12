@@ -18,10 +18,10 @@ export function ParticleField({ count = 500 }: { count?: number }) {
   const colors = useMemo(() => {
     const arr = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color("#8b5cf6"),
-      new THREE.Color("#06b6d4"),
-      new THREE.Color("#f59e0b"),
-      new THREE.Color("#ec4899"),
+      new THREE.Color("#00ff88"),
+      new THREE.Color("#a855f7"),
+      new THREE.Color("#00d4ff"),
+      new THREE.Color("#ff3388"),
     ];
     for (let i = 0; i < count; i++) {
       const c = palette[Math.floor(Math.random() * palette.length)];
@@ -33,8 +33,8 @@ export function ParticleField({ count = 500 }: { count?: number }) {
   }, [count]);
 
   useFrame(({ clock }) => {
-    ref.current.rotation.y = clock.getElapsedTime() * 0.02;
-    ref.current.rotation.x = Math.sin(clock.getElapsedTime() * 0.01) * 0.1;
+    ref.current.rotation.y = clock.getElapsedTime() * 0.03;
+    ref.current.rotation.x = Math.sin(clock.getElapsedTime() * 0.015) * 0.15;
   });
 
   return (
@@ -43,7 +43,7 @@ export function ParticleField({ count = 500 }: { count?: number }) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
         <bufferAttribute attach="attributes-color" args={[colors, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.06} vertexColors transparent opacity={0.8} sizeAttenuation />
+      <pointsMaterial size={0.08} vertexColors transparent opacity={0.9} sizeAttenuation />
     </points>
   );
 }

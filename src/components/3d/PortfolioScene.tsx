@@ -18,33 +18,33 @@ export function PortfolioScene() {
         camera={{ position: [0, 1.5, 6], fov: 55, near: 0.1, far: 100 }}
         gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
       >
-        <color attach="background" args={["#06060f"]} />
-        <fog attach="fog" args={["#06060f", 8, 30]} />
+        <color attach="background" args={["#080812"]} />
+        <fog attach="fog" args={["#080812", 10, 35]} />
 
         <Suspense fallback={null}>
           <SceneLighting />
           <CinematicCamera />
           <FloatingShapes />
-          <ParticleField count={600} />
+          <ParticleField count={800} />
           <ReflectiveFloor />
-          <Stars radius={50} depth={50} count={2000} factor={4} saturation={0.5} fade speed={1} />
+          <Stars radius={50} depth={50} count={3000} factor={3} saturation={1} fade speed={1.5} />
           <Environment preset="night" />
         </Suspense>
 
         <EffectComposer>
           <Bloom
-            intensity={1.5}
-            luminanceThreshold={0.2}
+            intensity={2}
+            luminanceThreshold={0.15}
             luminanceSmoothing={0.9}
             mipmapBlur
           />
           <ChromaticAberration
             blendFunction={BlendFunction.NORMAL}
-            offset={[0.0008, 0.0008] as any}
+            offset={[0.001, 0.001] as any}
             radialModulation={false}
             modulationOffset={0}
           />
-          <Vignette darkness={0.6} offset={0.3} />
+          <Vignette darkness={0.7} offset={0.25} />
         </EffectComposer>
       </Canvas>
     </div>
