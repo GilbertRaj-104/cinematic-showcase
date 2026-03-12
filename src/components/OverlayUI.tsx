@@ -4,25 +4,45 @@ export function OverlayUI() {
       {/* Top */}
       <div className="flex items-start justify-between">
         <div className="animate-fade-in">
-          <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground">
-            Creative <span className="text-primary">Portfolio</span>
+          <div className="flex items-center gap-3 mb-1">
+            <div className="h-3 w-3 rounded-full bg-primary animate-pulse" />
+            <span className="text-xs uppercase tracking-[0.3em] text-primary font-semibold">Online</span>
+          </div>
+          <h1 className="text-3xl md:text-6xl font-black tracking-tight text-foreground text-glow-green">
+            PLAYER<span className="text-accent text-glow-purple">ONE</span>
           </h1>
-          <p className="mt-2 text-sm md:text-base text-muted-foreground max-w-md">
-            3D Modeling · Rigging · Animation · Visual Effects
+          <p className="mt-2 text-sm md:text-lg text-muted-foreground max-w-md uppercase tracking-widest font-medium">
+            Game Dev · 3D Art · Level Design · FX
           </p>
+          <div className="mt-4 h-px w-32 bg-gradient-to-r from-primary via-accent to-transparent" />
         </div>
-        <div className="hidden md:flex gap-6 text-sm text-muted-foreground pointer-events-auto">
-          <span className="hover:text-primary transition-colors cursor-pointer">Work</span>
-          <span className="hover:text-primary transition-colors cursor-pointer">About</span>
-          <span className="hover:text-primary transition-colors cursor-pointer">Contact</span>
-        </div>
+        <nav className="hidden md:flex flex-col gap-3 text-sm uppercase tracking-[0.2em] font-semibold pointer-events-auto">
+          {["Projects", "Skills", "Contact"].map((item) => (
+            <span
+              key={item}
+              className="text-muted-foreground hover:text-primary transition-colors cursor-pointer border-r-2 border-transparent hover:border-primary pr-4 text-right"
+            >
+              {item}
+            </span>
+          ))}
+        </nav>
       </div>
 
       {/* Bottom */}
       <div className="flex items-end justify-between">
-        <p className="text-xs text-muted-foreground/50">
-          Move your mouse to explore
-        </p>
+        <div className="flex items-center gap-2">
+          <div className="flex gap-1">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="h-4 w-1 bg-primary/60 rounded-full" style={{ height: `${8 + Math.random() * 12}px`, animationDelay: `${i * 0.1}s` }} />
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground/60 uppercase tracking-widest">
+            Move mouse to explore
+          </p>
+        </div>
+        <div className="hidden md:block text-xs text-muted-foreground/40 font-mono">
+          FPS: 60 | v1.0.0
+        </div>
       </div>
     </div>
   );
