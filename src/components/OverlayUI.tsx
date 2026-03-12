@@ -1,4 +1,12 @@
+import { toast } from "sonner";
+
 export function OverlayUI() {
+  const handleNavClick = (section: string) => {
+    toast(`${section} section coming soon!`, {
+      description: "This section is under development.",
+    });
+  };
+
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-8 md:p-12">
       {/* Top */}
@@ -18,12 +26,13 @@ export function OverlayUI() {
         </div>
         <nav className="hidden md:flex flex-col gap-3 text-sm uppercase tracking-[0.2em] font-semibold pointer-events-auto">
           {["Projects", "Skills", "Contact"].map((item) => (
-            <span
+            <button
               key={item}
-              className="text-muted-foreground hover:text-primary transition-colors cursor-pointer border-r-2 border-transparent hover:border-primary pr-4 text-right"
+              onClick={() => handleNavClick(item)}
+              className="text-muted-foreground hover:text-primary transition-colors cursor-pointer border-r-2 border-transparent hover:border-primary pr-4 text-right bg-transparent"
             >
               {item}
-            </span>
+            </button>
           ))}
         </nav>
       </div>
