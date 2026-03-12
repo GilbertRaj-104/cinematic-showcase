@@ -23,10 +23,6 @@ export function OverlayUI() {
         <p className="text-xs text-muted-foreground/50">
           Move your mouse to explore
         </p>
-        <div className="flex flex-col items-end gap-1">
-          <div className="h-12 w-px bg-gradient-to-b from-transparent via-primary to-transparent" />
-          <span className="text-[10px] text-muted-foreground/40 tracking-widest uppercase">Scroll</span>
-        </div>
       </div>
     </div>
   );
