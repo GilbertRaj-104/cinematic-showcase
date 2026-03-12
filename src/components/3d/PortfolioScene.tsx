@@ -41,6 +41,8 @@ export function PortfolioScene() {
           <ChromaticAberration
             blendFunction={BlendFunction.NORMAL}
             offset={[0.0008, 0.0008] as any}
+            radialModulation={false}
+            modulationOffset={0}
           />
           <Vignette darkness={0.6} offset={0.3} />
         </EffectComposer>
