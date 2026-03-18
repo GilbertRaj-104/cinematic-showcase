@@ -2,9 +2,14 @@ import { toast } from "sonner";
 
 export function OverlayUI() {
   const handleNavClick = (section: string) => {
-    toast(`${section} section coming soon!`, {
-      description: "This section is under development.",
-    });
+    const element = document.getElementById(section.toLowerCase());
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      toast(`${section} section coming soon!`, {
+        description: "This section is under development.",
+      });
+    }
   };
 
   return (
