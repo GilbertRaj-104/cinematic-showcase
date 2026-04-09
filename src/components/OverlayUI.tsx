@@ -17,13 +17,18 @@ export function OverlayUI() {
       {/* Top */}
       <div className="flex items-start justify-between">
         <div className="animate-fade-in">
-          <div className="flex items-center gap-3 mb-1">
-            <div className="h-3 w-3 rounded-full bg-primary animate-pulse" />
-            <span className="text-xs uppercase tracking-[0.3em] text-primary font-semibold">Online</span>
+          <div className="flex items-center gap-4 mb-4">
+            <img src="/logo.png" alt="Logo" className="w-12 h-12 md:w-16 md:h-16 rounded-lg shadow-lg border border-primary/20" />
+            <div>
+              <div className="flex items-center gap-3 mb-1">
+                <div className="h-3 w-3 rounded-full bg-primary animate-pulse" />
+                <span className="text-xs uppercase tracking-[0.3em] text-primary font-semibold">Online</span>
+              </div>
+              <h1 className="text-3xl md:text-5xl font-black tracking-tight text-foreground text-glow-green leading-tight">
+                PLAYER<span className="text-accent text-glow-purple">ONE</span>
+              </h1>
+            </div>
           </div>
-          <h1 className="text-3xl md:text-6xl font-black tracking-tight text-foreground text-glow-green">
-            PLAYER<span className="text-accent text-glow-purple">ONE</span>
-          </h1>
           <p className="mt-2 text-sm md:text-lg text-muted-foreground max-w-md uppercase tracking-widest font-medium">
             Game Dev · 3D Art · Level Design · FX
           </p>
